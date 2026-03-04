@@ -11,6 +11,14 @@ node server.js
 
 Open `http://localhost:8000` in your browser.
 
+## Run with Docker
+
+```bash
+cd ~/projects/time-keeper
+docker build -t time-keeper:latest .
+docker run --rm -p 8000:8000 -v "$(pwd)/data:/app/data" time-keeper:latest
+```
+
 ## Features
 
 - Week-at-a-time scheduler view
