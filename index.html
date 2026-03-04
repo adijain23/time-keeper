@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Keeper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div>
+          <h1>Time Keeper</h1>
+          <p>Drag on 30-minute slots to book consulting hours.</p>
+        </div>
+        <div class="week-controls">
+          <button id="prevWeek" aria-label="Previous week">‹</button>
+          <h2 id="weekLabel"></h2>
+          <button id="nextWeek" aria-label="Next week">›</button>
+          <button id="toggleHours" class="toggle-hours" type="button">Show 24h</button>
+        </div>
+      </header>
+
+      <section class="scheduler-panel">
+        <div class="week-header" id="weekHeader">
+          <div class="time-head">Time</div>
+          <div class="day-heads" id="dayHeaders"></div>
+        </div>
+
+        <div class="week-body">
+          <div class="time-column" id="timeColumn"></div>
+          <div class="day-columns" id="dayColumns"></div>
+        </div>
+      </section>
+
+      <aside class="details-panel">
+        <h3 id="selectedDateLabel"></h3>
+        <p id="selectionLabel" class="selection-label">Drag on the week grid to select a time range.</p>
+        <p id="storageStatus" class="storage-status"></p>
+
+        <form id="entryForm" class="entry-form">
+          <label>
+            Project
+            <input type="text" id="projectInput" placeholder="Client / Project name" required />
+          </label>
+
+          <label>
+            Billing Type
+            <select id="billableInput">
+              <option value="billable">Billable</option>
+              <option value="non-billable">Non-billable</option>
+            </select>
+          </label>
+
+          <label>
+            Notes (optional)
+            <input type="text" id="notesInput" placeholder="What did you work on?" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="bookBtn" disabled>Book selected time</button>
+            <button type="button" id="cancelEditBtn" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="summary" id="daySummary"></div>
+        <ul id="entryList" class="entry-list"></ul>
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,350 @@
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #1e2430;
+  --muted: #6b7280;
+  --accent: #0f766e;
+  --accent-soft: #d1fae5;
+  --line: #e5e7eb;
+  --danger: #b91c1c;
+  --slot-h: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top right, #dbeafe, var(--bg) 45%);
+}
+
+.app {
+  max-width: 1350px;
+  margin: 1.4rem auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2.4fr 1fr;
+}
+
+.app-header,
+.scheduler-panel,
+.details-panel {
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px rgba(30, 36, 48, 0.05);
+}
+
+.app-header {
+  grid-column: 1 / -1;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.app-header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.week-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.week-controls button {
+  border: 1px solid var(--line);
+  background: #fff;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.week-controls .toggle-hours {
+  width: auto;
+  padding: 0 0.65rem;
+  font-size: 0.82rem;
+}
+
+.week-controls h2 {
+  margin: 0;
+  min-width: 280px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.scheduler-panel {
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+
+.week-header {
+  display: grid;
+  grid-template-columns: 72px minmax(700px, 1fr);
+}
+
+.time-head {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.45rem;
+}
+
+.day-heads {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+.day-head {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbfc;
+  padding: 0.45rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.day-head strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.day-head span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.day-head.selected {
+  border-color: var(--accent);
+  background: #f0fdf9;
+}
+
+.week-body {
+  display: grid;
+  grid-template-columns: 72px minmax(700px, 1fr);
+  margin-top: 0.4rem;
+}
+
+.time-column {
+  display: grid;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.time-label {
+  border-top: 1px solid var(--line);
+  padding-top: 2px;
+  padding-right: 0.35rem;
+  text-align: right;
+}
+
+.day-columns {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+.day-column {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.day-column.selected {
+  border-color: var(--accent);
+}
+
+.slot {
+  height: var(--slot-h);
+  border-top: 1px solid var(--line);
+}
+
+.slot:nth-child(2n + 1) {
+  background: #fcfcfd;
+}
+
+.selection-block {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  background: rgba(15, 118, 110, 0.2);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.entry-block {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  border-radius: 6px;
+  border: 1px solid #0284c7;
+  background: rgba(2, 132, 199, 0.2);
+  padding: 0.2rem;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.entry-block.non-billable {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.2);
+}
+
+.details-panel {
+  padding: 1rem;
+}
+
+.details-panel h3 {
+  margin: 0;
+}
+
+.selection-label {
+  margin: 0.45rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.storage-status {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.entry-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.entry-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.entry-form input,
+.entry-form select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.entry-form button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entry-form button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.entry-form button.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.summary {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.entry-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.entry-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: #fff;
+}
+
+.entry-item .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.87rem;
+}
+
+.entry-item .meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  border: 1px solid #0ea5e9;
+  color: #0369a1;
+}
+
+.tag.non-billable {
+  border-color: #7c3aed;
+  color: #6d28d9;
+}
+
+.entry-item .actions {
+  margin-top: 0.4rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.entry-item .actions button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0;
+}
+
+.entry-item .edit {
+  color: #0369a1;
+}
+
+.entry-item .delete {
+  color: var(--danger);
+}
+
+@media (max-width: 980px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
